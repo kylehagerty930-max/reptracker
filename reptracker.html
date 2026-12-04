@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reps">
+<meta name="theme-color" content="#111214">
+<title>Rep Tracker</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111214;--card:#1b1d21;--line:#2a2d33;--ink:#f3f3f1;--mute:#9a9ea6;--acc:#ff5a1f;--acc2:#ffb199;--neg:#3a3d44}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 28px)}
+main{max-width:560px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 2px 14px;gap:10px}
+h1{font:700 30px/1 Oswald,sans-serif;margin:0;letter-spacing:.5px}
+h2{font:700 20px/1.1 Oswald,sans-serif;margin:0 0 4px;letter-spacing:.5px;text-transform:uppercase}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.date{color:var(--mute);font-size:14px;text-align:right}
+.date b{display:block;color:var(--ink);font-size:15px}
+nav{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;height:42px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gear{flex:none;width:48px;height:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;display:grid;place-items:center}
+#status{font-size:13px;color:var(--acc2);margin:0 2px 12px}
+#status:empty{display:none}
+.test{font-size:12px;color:var(--bg);background:var(--acc2);border-radius:10px;padding:6px 10px;margin:0 0 12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.name{font:700 24px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.life{color:var(--mute);font-size:13px;margin-top:6px}
+.pts{text-align:right}
+.pts .big{font:700 52px/0.9 Oswald,sans-serif;color:var(--acc)}
+.pts .lbl{font-size:12px;color:var(--mute);margin-top:4px}
+.pill{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;font:600 12px Inter,sans-serif;padding:6px 10px;margin-top:8px;cursor:pointer}
+.pill.armed{border-color:var(--acc);color:var(--acc)}
+.ex{border-top:1px solid var(--line);padding:12px 0 2px}
+.exh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px}
+.exn{font-weight:600}
+.mult{font:700 12px Inter,sans-serif;color:var(--acc2);background:#2b201c;border-radius:6px;padding:2px 6px;margin-left:6px}
+.cnt{font:700 26px/1 Oswald,sans-serif;white-space:nowrap}
+.cnt small{font:400 12px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.ctl{display:grid;grid-template-columns:1fr 1fr minmax(0,1.3fr) auto auto;gap:6px}
+button.q,button.add{height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}
+button.q:active,button.add:active,.tab:active{transform:scale(.96)}
+button.add{padding:0 14px;background:#ff7a47}
+button.sub{height:44px;width:40px;border:0;border-radius:12px;background:var(--neg);color:var(--mute);font:600 20px Inter,sans-serif;cursor:pointer}
+input{height:44px;width:100%;border:1px solid var(--line);background:#121316;color:var(--ink);border-radius:12px;font:16px Inter,sans-serif;padding:0 10px}
+.ctl input{text-align:center}
+input:focus,button:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:6px}
+.flash{animation:fl .5s}
+@keyframes fl{from{color:#fff}}
+/* graphs */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.legend span{display:flex;align-items:center;gap:6px}
+.fig{position:relative;height:240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{fill:var(--mute);font:11px Inter,sans-serif}
+.bars .exb{margin:12px 0 4px;font-weight:600}
+.row{display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.row .nm{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:14px;background:#24272c;border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+/* options */
+#opts{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:10;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 40px)}
+#opts[hidden]{display:none}
+.ohead{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:6px auto 16px}
+.done{height:42px;padding:0 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.oitem{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.oitem:first-of-type{border-top:0}
+.oitem .lab{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:40px;height:40px;flex:none;border:1px solid var(--line);background:#121316;color:var(--ink);border-radius:10px;font:600 16px Inter,sans-serif;cursor:pointer}
+.ib:disabled{opacity:.3}
+.ib.del{color:#ff8b7a}
+.ib.armed{width:auto;padding:0 10px;font-size:12px;border-color:var(--acc);color:var(--acc)}
+.mx{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:14px}
+.mx input{width:64px;height:40px;text-align:center;padding:0 4px}
+.addrow{display:flex;gap:6px;margin-top:10px}
+.addrow input.nm{flex:1}
+.addrow input.mm{width:70px;flex:none;text-align:center}
+.addrow button{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.note{color:var(--mute);font-size:12px;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}button:active{transform:none}}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;height:36px;border:0;background:none;color:var(--mute);border-radius:9px;font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.period{color:var(--mute);font-size:13px;margin:-4px 2px 12px}
+select{height:44px;width:100%;border:1px solid var(--line);background:#121316;color:var(--ink);border-radius:12px;font:16px Inter,sans-serif;padding:0 10px;-webkit-appearance:none;appearance:none}
+.sched{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sched label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.sched label.full{grid-column:1/-1}
+.sched label[hidden]{display:none}
+.fig.rank{height:220px}
+.wins{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
+.wins b{color:var(--ink);font-variant-numeric:tabular-nums}
+.wins span{display:flex;align-items:center;gap:6px}
+h1{white-space:nowrap}.date{font-size:13px}
+.date b,.date span{white-space:nowrap}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;flex:none;cursor:pointer;padding:0}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 12px 38px}
+.swatches[hidden]{display:none}
+.swatches button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #0004}
+.swatches button.on{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>REP TRACKER</h1>
+    <div class="date"><b id="today"></b><span id="groupTotal">0 reps</span></div>
+  </header>
+  <nav>
+    <button class="tab on" data-view="today">Scores</button>
+    <button class="tab" data-view="graphs">Graphs</button>
+    <button class="gear" id="openOpts" aria-label="Options">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </nav>
+  <div id="status">Connecting…</div>
+  
+
+  <div id="viewToday">
+    <p class="period" id="periodLine"></p>
+    <div id="cards"></div>
+    <p class="foot">Points = reps × multiplier</p>
+  </div>
+
+  <div id="viewGraphs" hidden>
+    <div class="seg" id="range">
+      <button data-r="week">Week</button>
+      <button data-r="month" class="on">Month</button>
+      <button data-r="year">Year</button>
+      <button data-r="life">Lifetime</button>
+    </div>
+    <section class="card">
+      <h2>Points over time</h2>
+      <p class="sub" id="lineSub">Running total. The steeper the line, the harder they're going.</p>
+      <div class="legend" data-legend></div>
+      <div class="fig"><svg id="gLine"></svg></div>
+    </section>
+    <section class="card">
+      <h2>Weekly rank</h2>
+      <p class="sub" id="rankSub">Where everyone finished each week.</p>
+      <div class="legend" data-legend></div>
+      <div class="fig rank"><svg id="gRank"></svg></div>
+      <div class="wins" id="wins"></div>
+    </section>
+    <section class="card">
+      <h2 id="barsTitle">Points per day</h2>
+      <p class="sub" id="barsSub"></p>
+      <div class="legend" data-legend></div>
+      <div class="fig"><svg id="gBars"></svg></div>
+    </section>
+    <section class="card">
+      <h2>Reps by exercise</h2>
+      <p class="sub" id="exSub"></p>
+      <div class="bars" id="gEx"></div>
+    </section>
+  </div>
+</main>
+
+<div id="opts" hidden>
+  <div class="ohead"><h1>OPTIONS</h1><button class="done" id="closeOpts">Done</button></div>
+  <main>
+    <section class="card">
+      <h2>Reset schedule</h2>
+      <p class="sub">When everyone's exercise counts start over. This applies to everyone, at the same moment, using the time zone you pick. Points and lifetime totals are not affected.</p>
+      <div class="sched">
+        <label class="full">Repeats
+          <select id="rMode"><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select>
+        </label>
+        <label id="rDayL">Day
+          <select id="rDay"></select>
+        </label>
+        <label id="rDomL">Date
+          <select id="rDom"></select>
+        </label>
+        <label id="rHourL">Time
+          <select id="rHour"></select>
+        </label>
+        <label class="full">Time zone
+          <select id="rTz"></select>
+        </label>
+      </div>
+    </section>
+    <section class="card">
+      <h2>People</h2>
+      <p class="sub">Tap a color dot to pick that person's color. The arrows change the order on <b>your phone only</b>, so everyone can put themselves on top. Adding or removing people changes it for everyone.</p>
+      <div id="oPeople"></div>
+      <form class="addrow" id="addPerson">
+        <input class="nm" maxlength="20" placeholder="New person's name" aria-label="New person's name">
+        <button>Add</button>
+      </form>
+      <p class="note">Removing someone hides them. Their points come back if you add the same name again.</p>
+    </section>
+    <section class="card">
+      <h2>Exercises</h2>
+      <p class="sub">The multiplier sets how many points each rep is worth. It applies to reps logged from now on.</p>
+      <div id="oEx"></div>
+      <form class="addrow" id="addEx">
+        <input class="nm" maxlength="24" placeholder="New exercise" aria-label="New exercise name">
+        <input class="mm" type="number" inputmode="decimal" step="0.5" min="0.5" value="1" aria-label="Multiplier">
+        <button>Add</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, collection, onSnapshot, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db = getFirestore(initializeApp({
+  apiKey: "AIzaSyBsjM_Vy-7W6qsYYM7ljvNXxOGDujpGbWg",
+  authDomain: "rep-tracker-89350.firebaseapp.com",
+  projectId: "rep-tracker-89350",
+  storageBucket: "rep-tracker-89350.firebasestorage.app",
+  messagingSenderId: "806827634200",
+  appId: "1:806827634200:web:1641f339c828453e8b5d6d"
+}));
+{
+const PALETTE = ["#ff5a1f", "#4cc9f0", "#b892ff", "#f9d342", "#3ddc97", "#ff6fb5", "#9aa5ff", "#ffa94d"];
+const SWATCHES = ["#ff5a1f", "#ff3b5c", "#ff6fb5", "#b892ff", "#7c83ff", "#4cc9f0", "#2ec4b6", "#3ddc97", "#a3e635", "#f9d342", "#ffa94d", "#e8e8e8"];
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const DEFAULT_CFG = {
+  people: ["Rahil", "Jason", "Kyle"],
+  exercises: [
+    { id: "pullups", name: "Pull-ups", mult: 1 },
+    { id: "pushups", name: "Push-ups", mult: 1 },
+    { id: "squats", name: "Squats", mult: 1 }
+  ],
+  reset: { mode: "daily", day: 1, dom: 1, hour: 0, tz: "America/Chicago" }
+};
+let cfg = null, users = {}, legacy = {}, months = {}, utcDocs = {}, view = "today", range = "month";
+let buckets = [], dayAgg = {};   // buckets: [{t, day, v}] sorted by time
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const p2 = n => String(n).padStart(2, "0");
+const dk = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+const parseDk = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const short = k => parseDk(k).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+const fmt = n => (Math.round(n * 10) / 10).toLocaleString();
+const hourLabel = h => (h % 12 || 12) + ":00 " + (h < 12 ? "AM" : "PM");
+const C = () => cfg || DEFAULT_CFG;
+const R = () => Object.assign({}, DEFAULT_CFG.reset, C().reset || {});
+const color = p => (C().colors || {})[p] || PALETTE[Math.max(0, C().people.indexOf(p)) % PALETTE.length];
+const statusEl = $("#status");
+
+let myOrder = [];
+try { myOrder = JSON.parse(localStorage.getItem("reptracker-order") || "[]"); } catch (e) {}
+function orderedPeople() {
+  const ps = C().people, known = myOrder.filter(p => ps.includes(p));
+  return known.concat(ps.filter(p => !known.includes(p)));
+}
+function saveOrder(list) { myOrder = list; try { localStorage.setItem("reptracker-order", JSON.stringify(list)); } catch (e) {} build(); renderOpts(); }
+
+function fail(e) {
+  console.error(e);
+  statusEl.textContent = e && e.code === "permission-denied"
+    ? "Database is locked. Check the Firestore rules."
+    : "Can't reach the database right now. Check your connection.";
+}
+
+// ---------- time zones & periods ----------
+// Everything time-related (resets, "today", graph days) follows the shared time zone, not each phone's clock.
+const ZONES = [["America/Los_Angeles", "Pacific (PT)", "PT"], ["America/Denver", "Mountain (MT)", "MT"], ["America/Phoenix", "Arizona (MST)", "MST"],
+  ["America/Chicago", "Central (CT)", "CT"], ["America/New_York", "Eastern (ET)", "ET"], ["America/Anchorage", "Alaska (AKT)", "AKT"],
+  ["Pacific/Honolulu", "Hawaii (HST)", "HST"], ["Europe/London", "UK (GMT/BST)", "UK time"], ["Europe/Paris", "Central Europe (CET)", "CET"],
+  ["Asia/Tokyo", "Japan (JST)", "JST"], ["Australia/Sydney", "Sydney (AET)", "AET"], ["UTC", "UTC", "UTC"]];
+const tz = () => R().tz;
+const tzShort = () => (ZONES.find(z => z[0] === tz()) || ["", "", tz()])[2];
+function ord(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"); }
+const fmtCache = {};
+function parts(t, zone = tz()) {
+  let f = fmtCache[zone];
+  if (!f) { try { f = new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", weekday: "short", hourCycle: "h23" }); } catch (e) { f = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", weekday: "short", hourCycle: "h23" }); } fmtCache[zone] = f; }
+  const o = {}; for (const x of f.formatToParts(new Date(t))) o[x.type] = x.value;
+  return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday) };
+}
+// the real moment when clocks in the zone read y-m-d h:00 (day and month may overflow, like Date.UTC)
+function zoned(y, m, d, h, zone = tz()) {
+  const want = Date.UTC(y, m - 1, d, h);
+  let t = want;
+  for (let i = 0; i < 4; i++) { const p = parts(t, zone), seen = Date.UTC(p.y, p.m - 1, p.d, p.h); if (seen === want) break; t += want - seen; }
+  return t;
+}
+const dayOf = t => { const p = parts(t); return p.y + "-" + p2(p.m) + "-" + p2(p.d); };
+const todayKey = () => dayOf(Date.now());
+const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const domFor = (r, y, m) => r.dom ? Math.min(r.dom, daysInMonth(y, m)) : daysInMonth(y, m);
+// most recent reset moment at or before `now` for schedule r
+function boundary(now, r) {
+  const p = parts(now);
+  let t;
+  if (r.mode === "monthly") {
+    t = zoned(p.y, p.m, domFor(r, p.y, p.m), r.hour);
+    if (t > now) { const y = p.m === 1 ? p.y - 1 : p.y, m = p.m === 1 ? 12 : p.m - 1; t = zoned(y, m, domFor(r, y, m), r.hour); }
+  } else {
+    const back = r.mode === "weekly" ? (p.wd - r.day + 7) % 7 : 0;
+    t = zoned(p.y, p.m, p.d - back, r.hour);
+    if (t > now) t = zoned(p.y, p.m, p.d - back - (r.mode === "weekly" ? 7 : 1), r.hour);
+  }
+  return t;
+}
+const periodStart = (now = Date.now()) => boundary(now, R());
+function nextReset() {
+  const r = R(), p = parts(periodStart());
+  if (r.mode === "monthly") { const y = p.m === 12 ? p.y + 1 : p.y, m = p.m === 12 ? 1 : p.m + 1; return zoned(y, m, domFor(r, y, m), r.hour); }
+  return zoned(p.y, p.m, p.d + (r.mode === "weekly" ? 7 : 1), r.hour);
+}
+// weeks for rank history: follow the reset schedule if it's weekly, otherwise Monday 12 AM
+const weekStart = t => { const r = R(); return boundary(t, r.mode === "weekly" ? r : { mode: "weekly", day: 1, hour: 0 }); };
+let curPeriod = periodStart();
+
+// ---------- live data ----------
+onSnapshot(doc(db, "meta", "config"), s => {
+  const d = s.data();
+  cfg = d && Array.isArray(d.people) && Array.isArray(d.exercises) ? d : null;
+  statusEl.textContent = "";
+  curPeriod = periodStart();
+  rebuild(); build(); renderOpts();
+}, fail);
+onSnapshot(doc(db, "meta", "users"), s => { users = s.data() || {}; update(); }, fail);
+onSnapshot(doc(db, "meta", "history"), s => { legacy = s.data() || {}; rebuild(); }, fail);   // data saved by the first version
+onSnapshot(collection(db, "hours"), s => { months = {}; s.docs.forEach(d => months[d.id] = d.data()); rebuild(); }, fail);  // data saved by the second version
+onSnapshot(collection(db, "utc"), s => { utcDocs = {}; s.docs.forEach(d => utcDocs[d.id] = d.data()); rebuild(); }, fail);  // current format: one doc per month, slots by UTC hour
+
+function rebuild() {
+  const map = {};
+  const add = (id, t, v) => { const b = map[id] ||= { t, v: {} }; for (const [k, n] of Object.entries(v || {})) b.v[k] = (b.v[k] || 0) + (Number(n) || 0); };
+  for (const [day, v] of Object.entries(legacy)) if (/^\d{4}-\d{2}-\d{2}$/.test(day)) add("L" + day, parseDk(day).getTime(), v);
+  for (const [m, fields] of Object.entries(months)) for (const [f, v] of Object.entries(fields)) {
+    const mm = /^(\d{2})-(\d{2})$/.exec(f); if (!mm) continue;
+    const d = parseDk(m + "-" + mm[1]); d.setHours(+mm[2]);
+    add("H" + m + f, d.getTime(), v);
+  }
+  for (const [m, fields] of Object.entries(utcDocs)) for (const [f, v] of Object.entries(fields)) {
+    const mm = /^(\d{2})-(\d{2})$/.exec(f), ym = /^(\d{4})-(\d{2})$/.exec(m); if (!mm || !ym) continue;
+    add("U" + m + f, Date.UTC(+ym[1], +ym[2] - 1, +mm[1], +mm[2]), v);
+  }
+  buckets = Object.values(map).sort((a, b) => a.t - b.t);
+  dayAgg = {};
+  for (const b of buckets) { b.day = dayOf(b.t); const t = dayAgg[b.day] ||= {}; for (const [k, n] of Object.entries(b.v)) t[k] = (t[k] || 0) + n; }
+  update();
+}
+function periodTotals() {
+  const out = {};
+  for (const b of buckets) if (b.t >= curPeriod) for (const [k, n] of Object.entries(b.v)) out[k] = (out[k] || 0) + n;
+  return out;
+}
+
+setInterval(() => { const p = periodStart(); if (p !== curPeriod) { curPeriod = p; update(); } }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { curPeriod = periodStart(); update(); } });
+
+// ---------- main screen ----------
+const cards = $("#cards");
+let sig = "";
+const periodWord = () => ({ weekly: "this week", monthly: "this month" })[R().mode] || "today";
+function build() {
+  const s = JSON.stringify(C()) + orderedPeople().join("|");
+  if (s !== sig) {
+    sig = s;
+    const { exercises } = C(), people = orderedPeople();
+    cards.innerHTML = !people.length ? `<div class="empty">No people yet. Add someone in Options.</div>` :
+      people.map(p => `
+      <section class="card" data-p="${esc(p)}">
+        <div class="top">
+          <div>
+            <div class="name"><span class="dot" style="background:${color(p)}"></span>${esc(p)}</div>
+            <div class="life">Lifetime: <span data-k="life">0</span></div>
+            <button class="pill" data-act="reset">Reset points</button>
+          </div>
+          <div class="pts"><div class="big" data-k="pts" style="color:${color(p)}">0</div><div class="lbl">points</div></div>
+        </div>
+        ${!exercises.length ? `<div class="empty">No exercises. Add one in Options.</div>` : exercises.map(ex => `
+          <div class="ex" data-ex="${esc(ex.id)}">
+            <div class="exh"><span class="exn">${esc(ex.name)}${ex.mult != 1 ? `<span class="mult">×${esc(ex.mult)}</span>` : ""}</span>
+              <span class="cnt"><span data-k="cnt">0</span><small data-k="pw">${periodWord()}</small></span></div>
+            <div class="ctl">
+              <button class="q" data-act="add" data-n="5">+5</button>
+              <button class="q" data-act="add" data-n="10">+10</button>
+              <input type="number" inputmode="numeric" min="1" placeholder="#" aria-label="${esc(p)} ${esc(ex.name)} custom amount">
+              <button class="add" data-act="custom">Add</button>
+              <button class="sub" data-act="sub" aria-label="Subtract">−</button>
+            </div>
+          </div>`).join("")}
+      </section>`).join("");
+  }
+  update();
+}
+
+function setNum(el, n) {
+  if (!el) return;
+  const t = fmt(n);
+  if (el.textContent !== t) { el.textContent = t; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+}
+function update() {
+  const h = periodTotals();
+  let group = 0;
+  for (const card of cards.querySelectorAll("[data-p]")) {
+    const p = card.dataset.p, u = users[p] || {};
+    setNum(card.querySelector('[data-k="pts"]'), u.points || 0);
+    setNum(card.querySelector('[data-k="life"]'), u.lifetime || 0);
+    for (const exEl of card.querySelectorAll("[data-ex]")) {
+      const v = h[p + "|" + exEl.dataset.ex] || 0;
+      group += v;
+      setNum(exEl.querySelector('[data-k="cnt"]'), v);
+    }
+  }
+  const r = R(), nr = nextReset();
+  $("#groupTotal").textContent = group.toLocaleString() + " reps " + periodWord();
+  $("#today").textContent = new Date().toLocaleDateString(undefined, { timeZone: tz(), weekday: "short", month: "short", day: "numeric" });
+  const when = `${hourLabel(r.hour)} ${tzShort()}`;
+  $("#periodLine").textContent = (r.mode === "weekly" ? `Counts reset every ${DAYS[r.day]} at ${when}`
+    : r.mode === "monthly" ? `Counts reset on the ${r.dom ? ord(r.dom) : "last day"} of each month at ${when}`
+    : `Counts reset every day at ${when}`)
+    + ` · next: ${new Date(nr).toLocaleString(undefined, { timeZone: tz(), weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} ${tzShort()}`;
+  if (view === "graphs") drawGraphs();
+}
+
+function change(p, exId, reps) {
+  const ex = C().exercises.find(e => e.id === exId);
+  if (!ex || !reps) return;
+  curPeriod = periodStart();
+  const h = periodTotals(), key = p + "|" + exId, u = users[p] || {};
+  if (reps < 0) { reps = -Math.min(h[key] || 0, -reps); if (!reps) return; }
+  const pts = reps * (Number(ex.mult) || 1);
+  const clamp = cur => pts < 0 ? -Math.min(cur || 0, -pts) : pts;
+  const now = new Date(), month = now.getUTCFullYear() + "-" + p2(now.getUTCMonth() + 1), slot = p2(now.getUTCDate()) + "-" + p2(now.getUTCHours());
+  setDoc(doc(db, "utc", month), { [slot]: { [key]: increment(reps), [p]: increment(clamp(h[p])) } }, { merge: true }).catch(fail);
+  setDoc(doc(db, "meta", "users"), { [p]: { points: increment(clamp(u.points)), lifetime: increment(clamp(u.lifetime)) } }, { merge: true }).catch(fail);
+}
+
+function arm(b, label, armedLabel, fn) {
+  if (!b.classList.contains("armed")) {
+    b.classList.add("armed"); b.textContent = armedLabel;
+    setTimeout(() => { b.classList.remove("armed"); b.textContent = label; }, 3000);
+    return;
+  }
+  b.classList.remove("armed"); b.textContent = label; fn();
+}
+
+cards.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = b.closest("[data-p]").dataset.p, act = b.dataset.act;
+  if (act === "reset") return arm(b, "Reset points", "Tap again to reset",
+    () => setDoc(doc(db, "meta", "users"), { [p]: { points: 0 } }, { merge: true }).catch(fail));
+  const exEl = b.closest("[data-ex]"), ex = exEl.dataset.ex, input = exEl.querySelector("input");
+  if (act === "add") change(p, ex, +b.dataset.n);
+  if (act === "custom" || act === "sub") {
+    const n = Math.floor(Math.abs(+input.value));
+    if (!n) { input.focus(); return; }
+    change(p, ex, act === "sub" ? -n : n);
+    input.value = ""; input.blur();
+  }
+});
+
+// ---------- tabs ----------
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  view = t.dataset.view;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  $("#viewToday").hidden = view !== "today";
+  $("#viewGraphs").hidden = view !== "graphs";
+  update();
+}));
+$("#range").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  range = b.dataset.r;
+  document.querySelectorAll("#range button").forEach(x => x.classList.toggle("on", x === b));
+  drawGraphs();
+});
+
+// ---------- options ----------
+const cloneCfg = () => { const c = JSON.parse(JSON.stringify(C())); c.reset = R(); return c; };
+const saveCfg = next => setDoc(doc(db, "meta", "config"), { people: next.people, exercises: next.exercises, reset: next.reset || R(), colors: next.colors || {} }, { merge: true }).catch(fail);
+$("#openOpts").addEventListener("click", () => { renderOpts(); $("#opts").hidden = false; document.body.style.overflow = "hidden"; });
+$("#closeOpts").addEventListener("click", () => { $("#opts").hidden = true; document.body.style.overflow = ""; });
+$("#rDay").innerHTML = DAYS.map((d, i) => `<option value="${i}">${d}</option>`).join("");
+$("#rDom").innerHTML = Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}">${ord(i + 1)}</option>`).join("") + `<option value="0">Last day</option>`;
+$("#rTz").innerHTML = ZONES.map(z => `<option value="${z[0]}">${z[1]}</option>`).join("");
+$("#rHour").innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${hourLabel(h)}</option>`).join("");
+
+function renderOpts() {
+  const { exercises } = C(), people = orderedPeople(), r = R();
+  $("#rMode").value = r.mode; $("#rDay").value = r.day; $("#rDom").value = r.dom; $("#rHour").value = r.hour;
+  if (!ZONES.some(z => z[0] === r.tz)) $("#rTz").insertAdjacentHTML("beforeend", `<option value="${esc(r.tz)}">${esc(r.tz)}</option>`);
+  $("#rTz").value = r.tz;
+  $("#rDayL").hidden = r.mode !== "weekly"; $("#rDomL").hidden = r.mode !== "monthly";
+  $("#oPeople").innerHTML = people.map((p, i) => `
+    <div class="oitem" data-i="${i}">
+      <button class="sw" data-op="color" style="background:${color(p)}" aria-label="Change ${esc(p)}'s color"></button><span class="lab">${esc(p)}</span>
+      <button class="ib" data-op="up" ${i ? "" : "disabled"} aria-label="Move up">↑</button>
+      <button class="ib" data-op="down" ${i < people.length - 1 ? "" : "disabled"} aria-label="Move down">↓</button>
+      <button class="ib del" data-op="del" aria-label="Remove">✕</button>
+    </div>
+    <div class="swatches" data-i="${i}" hidden>${SWATCHES.map(c => `<button data-op="pick" data-c="${c}" class="${c === color(p) ? "on" : ""}" style="background:${c}" aria-label="Color ${c}"></button>`).join("")}</div>`).join("") || `<p class="note">No people yet.</p>`;
+  $("#oEx").innerHTML = exercises.map((ex, i) => `
+    <div class="oitem" data-i="${i}">
+      <span class="lab">${esc(ex.name)}</span>
+      <label class="mx">×<input type="number" inputmode="decimal" step="0.5" min="0.5" value="${esc(ex.mult)}" data-op="mult" aria-label="${esc(ex.name)} multiplier"></label>
+      <button class="ib" data-op="up" ${i ? "" : "disabled"} aria-label="Move up">↑</button>
+      <button class="ib" data-op="down" ${i < exercises.length - 1 ? "" : "disabled"} aria-label="Move down">↓</button>
+      <button class="ib del" data-op="del" aria-label="Remove">✕</button>
+    </div>`).join("") || `<p class="note">No exercises yet.</p>`;
+}
+["#rMode", "#rDay", "#rDom", "#rHour", "#rTz"].forEach(id => $(id).addEventListener("change", () => {
+  const next = cloneCfg();
+  next.reset = { mode: $("#rMode").value, day: +$("#rDay").value, dom: +$("#rDom").value, hour: +$("#rHour").value, tz: $("#rTz").value };
+  $("#rDayL").hidden = next.reset.mode !== "weekly"; $("#rDomL").hidden = next.reset.mode !== "monthly";
+  saveCfg(next);
+}));
+$("#oPeople").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.closest("[data-i]").dataset.i, list = orderedPeople();
+  if (b.dataset.op === "color") { const sw = $(`#oPeople .swatches[data-i="${i}"]`); sw.hidden = !sw.hidden; return; }
+  if (b.dataset.op === "pick") { const next = cloneCfg(); next.colors = Object.assign({}, next.colors, { [list[i]]: b.dataset.c }); saveCfg(next); return; }
+  if (b.dataset.op === "up" && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; saveOrder(list); }
+  if (b.dataset.op === "down" && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; saveOrder(list); }
+  if (b.dataset.op === "del") arm(b, "✕", "Remove?", () => {
+    const next = cloneCfg(); next.people = next.people.filter(p => p !== list[i]); saveCfg(next);
+  });
+});
+$("#oEx").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.closest("[data-i]").dataset.i, next = cloneCfg(), arr = next.exercises;
+  if (b.dataset.op === "up" && i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; saveCfg(next); }
+  if (b.dataset.op === "down" && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; saveCfg(next); }
+  if (b.dataset.op === "del") arm(b, "✕", "Remove?", () => { arr.splice(i, 1); saveCfg(next); });
+});
+$("#oEx").addEventListener("change", e => {
+  if (e.target.dataset.op !== "mult") return;
+  const i = +e.target.closest("[data-i]").dataset.i, next = cloneCfg();
+  const m = Math.max(0.5, Math.round((+e.target.value || 1) * 2) / 2);
+  next.exercises[i].mult = m; e.target.value = m; saveCfg(next);
+});
+$("#addPerson").addEventListener("submit", e => {
+  e.preventDefault();
+  const inp = e.target.querySelector("input"), name = inp.value.trim().replace(/\s+/g, " ");
+  if (!name) return inp.focus();
+  const next = cloneCfg();
+  if (next.people.some(p => p.toLowerCase() === name.toLowerCase())) { inp.value = ""; return; }
+  next.people.push(name); inp.value = ""; saveCfg(next);
+});
+$("#addEx").addEventListener("submit", e => {
+  e.preventDefault();
+  const [inp, mInp] = e.target.querySelectorAll("input"), name = inp.value.trim().replace(/\s+/g, " ");
+  if (!name) return inp.focus();
+  const next = cloneCfg();
+  if (next.exercises.some(x => x.name.toLowerCase() === name.toLowerCase())) { inp.value = ""; return; }
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 16) + "_" + Date.now().toString(36);
+  next.exercises.push({ id, name, mult: Math.max(0.5, Math.round((+mInp.value || 1) * 2) / 2) });
+  inp.value = ""; mInp.value = 1; saveCfg(next);
+});
+
+// ---------- graphs ----------
+function niceMax(v) { if (v <= 0) return 10; const p = 10 ** Math.floor(Math.log10(v)), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+function dayRange(startKey, endKey) { const out = [], d = parseDk(startKey), e = parseDk(endKey); while (d <= e) { out.push(dk(d)); d.setDate(d.getDate() + 1); } return out; }
+function rangeDays() {
+  const end = todayKey(), s = parseDk(end);
+  if (range === "week") s.setDate(s.getDate() - 6);
+  else if (range === "month") s.setDate(s.getDate() - 29);
+  else if (range === "year") s.setDate(s.getDate() - 364);
+  else return dayRange(buckets.length ? buckets[0].day : end, end);
+  return dayRange(dk(s), end);
+}
+const RANGE_TXT = { week: "the last 7 days", month: "the last 30 days", year: "the last 12 months", life: "all time" };
+function axes(W, H, pad, max, labels, every, yLabels) {
+  let s = "";
+  const rows = yLabels || [0, 1, 2, 3, 4].map(i => [i / 4, fmt(max * i / 4)]);
+  for (const [f, t] of rows) {
+    const y = pad.t + (H - pad.t - pad.b) * (1 - f);
+    s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" stroke="#2a2d33"/>`;
+    s += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${esc(t)}</text>`;
+  }
+  const L = labels.length - 1;
+  labels.forEach(([x, t], i) => { if ((i % every === 0 && L - i >= every * 0.6) || i === L) s += `<text x="${x}" y="${H - 6}" text-anchor="middle">${esc(t)}</text>`; });
+  return s;
+}
+const empty = (svg, W, H) => svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Log some reps to see this chart</text>`;
+function legend() {
+  const html = orderedPeople().map(p => `<span><i class="dot" style="background:${color(p)}"></i>${esc(p)}</span>`).join("");
+  document.querySelectorAll("[data-legend]").forEach(el => el.innerHTML = html);
+}
+function drawLine() {
+  const svg = $("#gLine"), W = svg.clientWidth, H = svg.clientHeight, people = orderedPeople();
+  if (!W) return;
+  if (!buckets.length || !people.length) return empty(svg, W, H);
+  const base = parseDk(rangeDays()[0]); base.setDate(base.getDate() - 1);
+  const ds = [dk(base), ...rangeDays()];
+  const series = people.map(p => { let t = 0; return ds.map((d, i) => (t += i ? ((dayAgg[d] || {})[p] || 0) : 0)); });
+  const max = niceMax(Math.max(...series.flat()));
+  const pad = { l: 44, r: 14, t: 10, b: 24 };
+  const x = i => pad.l + (W - pad.l - pad.r) * (i / (ds.length - 1));
+  const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
+  let s = axes(W, H, pad, max, ds.map((d, i) => [x(i), short(d)]), Math.ceil(ds.length / (W < 520 ? 4 : 7)));
+  series.forEach((vals, j) => {
+    const c = color(people[j]);
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${vals.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ")}"/>`;
+    s += `<circle cx="${x(vals.length - 1)}" cy="${y(vals[vals.length - 1])}" r="4" fill="${c}"/>`;
+  });
+  svg.innerHTML = s;
+  $("#lineSub").textContent = `Running total of points over ${RANGE_TXT[range]}. The steeper the line, the harder they're going.`;
+}
+function drawBars() {
+  const svg = $("#gBars"), W = svg.clientWidth, H = svg.clientHeight, people = orderedPeople();
+  if (!W) return;
+  const ds = rangeDays();
+  const unit = ds.length <= 31 ? "day" : ds.length <= 120 ? "week" : "month";
+  const groups = [], idx = {};
+  for (const d of ds) {
+    let key, label;
+    if (unit === "day") { key = d; label = short(d); }
+    else if (unit === "week") { const [yy, mo, dd] = d.split("-").map(Number); key = dayOf(weekStart(zoned(yy, mo, dd, 12))); label = short(key); }
+    else { const dt = parseDk(d); key = d.slice(0, 7); label = dt.toLocaleDateString(undefined, { month: "short" }) + (ds.length > 366 ? " '" + String(dt.getFullYear()).slice(2) : ""); }
+    if (!(key in idx)) { idx[key] = groups.length; groups.push({ label, v: people.map(() => 0) }); }
+    people.forEach((p, j) => groups[idx[key]].v[j] += (dayAgg[d] || {})[p] || 0);
+  }
+  $("#barsTitle").textContent = "Points per " + unit;
+  $("#barsSub").textContent = `Points earned each ${unit} over ${RANGE_TXT[range]}.`;
+  if (!buckets.length || !people.length) return empty(svg, W, H);
+  const max = niceMax(Math.max(0, ...groups.flatMap(g => g.v)));
+  const pad = { l: 44, r: 6, t: 10, b: 24 };
+  const gw = (W - pad.l - pad.r) / groups.length, bw = Math.max(1.5, gw * 0.8 / Math.max(1, people.length));
+  const ih = H - pad.t - pad.b;
+  let s = axes(W, H, pad, max, groups.map((g, i) => [pad.l + gw * (i + 0.5), g.label]), Math.ceil(groups.length / (W < 520 ? 4 : 7)));
+  groups.forEach((g, i) => g.v.forEach((v, j) => {
+    if (v <= 0) return;
+    const h = ih * v / max, bx = pad.l + gw * i + gw * 0.1 + bw * j;
+    s += `<rect x="${bx.toFixed(1)}" y="${(pad.t + ih - h).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${color(people[j])}"/>`;
+  }));
+  svg.innerHTML = s;
+}
+function weeklyRanks() {
+  const people = orderedPeople();
+  if (!buckets.length || !people.length) return [];
+  const first = {}, weeks = new Map();
+  for (const b of buckets) {
+    const w = weekStart(b.t);
+    if (!weeks.has(w)) weeks.set(w, {});
+    const wk = weeks.get(w);
+    for (const p of people) { const v = b.v[p] || 0; if (v) { wk[p] = (wk[p] || 0) + v; if (!(p in first)) first[p] = b.t; } }
+  }
+  const nowW = weekStart(Date.now());
+  if (!weeks.has(nowW)) weeks.set(nowW, {});
+  const list = [...weeks.keys()].sort((a, b) => a - b).map(w => {
+    const pts = weeks.get(w), end = w + 7 * 864e5;
+    const active = people.filter(p => p in first && first[p] < end);
+    const any = active.some(p => (pts[p] || 0) > 0);
+    const rank = {};
+    if (any) active.forEach(p => { rank[p] = 1 + active.filter(q => (pts[q] || 0) > (pts[p] || 0)).length; });
+    return { w, rank, pts, current: w === nowW, any };
+  }).filter(x => x.any || x.current);
+  const limit = { week: 8, month: 8, year: 52, life: Infinity }[range];
+  return list.slice(-limit);
+}
+function drawRank() {
+  const svg = $("#gRank"), W = svg.clientWidth, H = svg.clientHeight, people = orderedPeople();
+  if (!W) return;
+  const weeks = weeklyRanks();
+  $("#rankSub").textContent = (range === "week" || range === "month" ? "Where everyone finished each week, last 8 weeks." : `Where everyone finished each week, ${RANGE_TXT[range]}.`)
+    + " Weeks start " + (R().mode === "weekly" ? `${DAYS[R().day]} ${hourLabel(R().hour)}` : "Monday 12:00 AM") + " " + tzShort() + ". The last week is still in progress.";
+  const wins = {}; weeks.forEach(w => { if (!w.current) for (const [p, r] of Object.entries(w.rank)) if (r === 1) wins[p] = (wins[p] || 0) + 1; });
+  $("#wins").innerHTML = weeks.length ? "<span>Weeks won:</span>" + people.map(p => `<span><i class="dot" style="background:${color(p)}"></i>${esc(p)} <b>${wins[p] || 0}</b></span>`).join("") : "";
+  if (!weeks.length || !weeks.some(w => w.any)) return empty(svg, W, H);
+  const N = Math.max(2, people.length);
+  const pad = { l: 62, r: 16, t: 14, b: 24 };
+  const x = i => weeks.length === 1 ? (pad.l + W - pad.r) / 2 : pad.l + (W - pad.l - pad.r) * (i / (weeks.length - 1));
+  const y = r => pad.t + (H - pad.t - pad.b) * ((r - 1) / (N - 1));
+  const yl = Array.from({ length: N }, (_, i) => [1 - i / (N - 1), ord(i + 1)]);
+  const labels = weeks.map((w, i) => [x(i), w.current ? "Now" : short(dayOf(w.w))]);
+  let s = axes(W, H, pad, 1, labels, Math.ceil(weeks.length / (W < 520 ? 4 : 7)), yl);
+  const step = weeks.length > 1 ? (W - pad.l - pad.r) / (weeks.length - 1) : 99;
+  const rr = step >= 24 ? 9 : step >= 10 ? 4 : 2.5;
+  people.forEach((p, j) => {
+    const c = color(p);
+    let seg = [];
+    const flush = () => { if (seg.length > 1) s += `<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" opacity=".85" points="${seg.join(" ")}"/>`; seg = []; };
+    weeks.forEach((w, i) => { const r = w.rank[p]; if (r) seg.push(x(i).toFixed(1) + "," + (y(r) + (j - (people.length - 1) / 2) * 1.5).toFixed(1)); else flush(); });
+    flush();
+  });
+  people.forEach((p, j) => {
+    const c = color(p);
+    weeks.forEach((w, i) => {
+      const r = w.rank[p]; if (!r) return;
+      const cx = x(i), cy = y(r) + (j - (people.length - 1) / 2) * 1.5;
+      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr}" fill="${c}" ${w.current ? `fill-opacity=".45" stroke="${c}" stroke-width="1.5"` : ""}/>`;
+    });
+  });
+  svg.innerHTML = s;
+}
+function drawEx() {
+  const { exercises } = C(), people = orderedPeople(), ds = rangeDays();
+  const tot = (p, id) => ds.reduce((a, d) => a + ((dayAgg[d] || {})[p + "|" + id] || 0), 0);
+  const data = exercises.map(ex => ({ ex, rows: people.map(p => [p, tot(p, ex.id)]) }));
+  const max = Math.max(1, ...data.flatMap(d => d.rows.map(r => r[1])));
+  $("#exSub").textContent = `Total reps over ${RANGE_TXT[range]}.`;
+  $("#gEx").innerHTML = !exercises.length || !people.length ? `<div class="empty">Nothing to show yet</div>` :
+    data.map(({ ex, rows }) => `<div class="exb">${esc(ex.name)}</div>` + rows.map(([p, v]) => `
+      <div class="row"><span class="nm">${esc(p)}</span>
+        <div class="track"><div class="fill" style="width:${(Math.max(0, v) / max * 100).toFixed(1)}%;background:${color(p)}"></div></div>
+        <span class="v">${v.toLocaleString()}</span></div>`).join("")).join("");
+}
+function drawGraphs() { legend(); drawLine(); drawRank(); drawBars(); drawEx(); }
+const ro = new ResizeObserver(() => { if (view === "graphs") { drawLine(); drawRank(); drawBars(); } });
+ro.observe($("#gLine")); ro.observe($("#gBars")); ro.observe($("#gRank"));
+
+build();
+}
+</script>
+</body>
+</html>
