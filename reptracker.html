@@ -110,6 +110,30 @@ h1{white-space:nowrap}.date{font-size:13px}
 .swatches[hidden]{display:none}
 .swatches button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px #0004}
 .swatches button.on{border-color:var(--ink)}
+#rSaved{margin-top:12px}#rSaved.bad{color:#ff8b7a}
+
+.win{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:8px;align-items:center;width:100%;min-height:48px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:15px Inter,sans-serif;text-align:left;cursor:pointer}
+.win:first-child{border-top:0}
+.win .wl{color:var(--mute);font-size:13px}
+.win .ww{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.win .wp{text-align:right;font:700 18px Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.more{margin-top:8px;width:100%;height:42px;border:1px solid var(--line);background:none;color:var(--mute);border-radius:12px;font:600 14px Inter,sans-serif;cursor:pointer}
+#results{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);overflow-y:auto}
+#results[hidden]{display:none}
+.sheet{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px 16px}
+.sheet h2{font-size:26px}
+.winner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.winner:empty{display:none}
+.wlab{font-size:13px;color:var(--mute)}
+.wname{font:700 44px/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:4px 0}
+.wpts{color:var(--mute);font-size:14px}
+.sr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sr:first-child{border-top:0}
+.rk{font:700 18px Oswald,sans-serif;color:var(--mute)}
+.sn{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sn small{flex-basis:100%;color:var(--mute);font-weight:400;font-size:12px}
+.sp{font:700 22px Oswald,sans-serif;font-variant-numeric:tabular-nums}
+.done.wide{width:100%;margin-top:14px;height:48px}
 </style>
 </head>
 <body>
@@ -131,7 +155,7 @@ h1{white-space:nowrap}.date{font-size:13px}
   <div id="viewToday">
     <p class="period" id="periodLine"></p>
     <div id="cards"></div>
-    <p class="foot">Points = reps × multiplier</p>
+    <p class="foot">Points = reps × multiplier. The big number starts over at each reset; lifetime never does.</p>
   </div>
 
   <div id="viewGraphs" hidden>
@@ -148,11 +172,16 @@ h1{white-space:nowrap}.date{font-size:13px}
       <div class="fig"><svg id="gLine"></svg></div>
     </section>
     <section class="card">
-      <h2>Weekly rank</h2>
+      <h2 id="rankTitle">Weekly rank</h2>
       <p class="sub" id="rankSub">Where everyone finished each week.</p>
       <div class="legend" data-legend></div>
       <div class="fig rank"><svg id="gRank"></svg></div>
       <div class="wins" id="wins"></div>
+    </section>
+    <section class="card">
+      <h2 id="winTitle">Past winners</h2>
+      <p class="sub" id="winSub"></p>
+      <div id="winList"></div>
     </section>
     <section class="card">
       <h2 id="barsTitle">Points per day</h2>
@@ -167,6 +196,17 @@ h1{white-space:nowrap}.date{font-size:13px}
     </section>
   </div>
 </main>
+
+<div id="results" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <h2 id="resTitle">Results</h2>
+    <p class="sub" id="resWhen"></p>
+    <div class="winner" id="resWinner"></div>
+    <div id="resList"></div>
+    <button class="done wide" id="resClose">Close</button>
+    <p class="note">You can see this again anytime in Graphs → Past winners.</p>
+  </div>
+</div>
 
 <div id="opts" hidden>
   <div class="ohead"><h1>OPTIONS</h1><button class="done" id="closeOpts">Done</button></div>
@@ -191,6 +231,7 @@ h1{white-space:nowrap}.date{font-size:13px}
           <select id="rTz"></select>
         </label>
       </div>
+      <p class="note" id="rSaved"></p>
     </section>
     <section class="card">
       <h2>People</h2>
@@ -217,7 +258,7 @@ h1{white-space:nowrap}.date{font-size:13px}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, collection, onSnapshot, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, collection, onSnapshot, setDoc, increment, disableNetwork, enableNetwork } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const db = getFirestore(initializeApp({
   apiKey: "AIzaSyBsjM_Vy-7W6qsYYM7ljvNXxOGDujpGbWg",
   authDomain: "rep-tracker-89350.firebaseapp.com",
@@ -249,7 +290,12 @@ const parseDk = k => { const [y, m, d] = k.split("-").map(Number); return new Da
 const short = k => parseDk(k).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 const fmt = n => (Math.round(n * 10) / 10).toLocaleString();
 const hourLabel = h => (h % 12 || 12) + ":00 " + (h < 12 ? "AM" : "PM");
-const C = () => cfg || DEFAULT_CFG;
+const C = () => ({
+  people: cfg && Array.isArray(cfg.people) ? cfg.people : DEFAULT_CFG.people,
+  exercises: cfg && Array.isArray(cfg.exercises) ? cfg.exercises : DEFAULT_CFG.exercises,
+  reset: (cfg && cfg.reset) || DEFAULT_CFG.reset,
+  colors: (cfg && cfg.colors) || {}
+});
 const R = () => Object.assign({}, DEFAULT_CFG.reset, C().reset || {});
 const color = p => (C().colors || {})[p] || PALETTE[Math.max(0, C().people.indexOf(p)) % PALETTE.length];
 const statusEl = $("#status");
@@ -311,10 +357,51 @@ function boundary(now, r) {
   return t;
 }
 const periodStart = (now = Date.now()) => boundary(now, R());
-function nextReset() {
-  const r = R(), p = parts(periodStart());
+// the reset that follows the one at `start`
+function nextBoundary(start) {
+  const r = R(), p = parts(start);
   if (r.mode === "monthly") { const y = p.m === 12 ? p.y + 1 : p.y, m = p.m === 12 ? 1 : p.m + 1; return zoned(y, m, domFor(r, y, m), r.hour); }
   return zoned(p.y, p.m, p.d + (r.mode === "weekly" ? 7 : 1), r.hour);
+}
+const nextReset = () => nextBoundary(periodStart());
+const periodNoun = () => ({ weekly: "week", monthly: "month" })[R().mode] || "day";
+function periodLabel(per) {
+  const o = { timeZone: tz(), month: "short", day: "numeric" };
+  const a = new Date(per.start).toLocaleDateString(undefined, o), b = new Date(per.end - 1).toLocaleDateString(undefined, o);
+  if (R().mode === "daily") return new Date(per.start).toLocaleDateString(undefined, { timeZone: tz(), weekday: "short", month: "short", day: "numeric" });
+  return a === b ? a : a + " – " + b;
+}
+// every reset period from the first logged rep until now, with points, reps and standings
+let perCache = null;
+function periods() {
+  const key = buckets.length + "|" + (buckets.length ? buckets[buckets.length - 1].t : 0) + "|" + JSON.stringify(C()) + "|" + curPeriod;
+  if (perCache && perCache.key === key) return perCache.list;
+  const people = C().people, list = [];
+  if (buckets.length) {
+    let start = boundary(buckets[0].t, R()), guard = 0;
+    while (start <= curPeriod && guard++ < 5000) { const end = nextBoundary(start); list.push({ start, end, pts: {}, reps: {}, current: start === curPeriod }); start = end; }
+    const first = {};
+    let i = 0;
+    for (const b of buckets) {
+      while (i < list.length - 1 && b.t >= list[i].end) i++;
+      const per = list[i];
+      if (!per || b.t < per.start || b.t >= per.end) continue;
+      for (const [k, n] of Object.entries(b.v)) {
+        if (k.includes("|")) per.reps[k] = (per.reps[k] || 0) + n;
+        else { per.pts[k] = (per.pts[k] || 0) + n; if (n && !(k in first)) first[k] = b.t; }
+      }
+    }
+    for (const per of list) {
+      const active = people.filter(p => p in first && first[p] < per.end);
+      per.any = active.some(p => (per.pts[p] || 0) > 0);
+      per.rank = {};
+      if (per.any) active.forEach(p => { per.rank[p] = 1 + active.filter(q => (per.pts[q] || 0) > (per.pts[p] || 0)).length; });
+      per.standings = active.slice().sort((a, b) => (per.rank[a] - per.rank[b]) || a.localeCompare(b));
+      per.winners = per.standings.filter(p => per.rank[p] === 1);
+    }
+  }
+  perCache = { key, list };
+  return list;
 }
 // weeks for rank history: follow the reset schedule if it's weekly, otherwise Monday 12 AM
 const weekStart = t => { const r = R(); return boundary(t, r.mode === "weekly" ? r : { mode: "weekly", day: 1, hour: 0 }); };
@@ -323,15 +410,17 @@ let curPeriod = periodStart();
 // ---------- live data ----------
 onSnapshot(doc(db, "meta", "config"), s => {
   const d = s.data();
-  cfg = d && Array.isArray(d.people) && Array.isArray(d.exercises) ? d : null;
+  cfg = d || null;
   statusEl.textContent = "";
   curPeriod = periodStart();
-  rebuild(); build(); renderOpts();
+  rebuild(); build(); renderOpts(); got("config");
 }, fail);
-onSnapshot(doc(db, "meta", "users"), s => { users = s.data() || {}; update(); }, fail);
-onSnapshot(doc(db, "meta", "history"), s => { legacy = s.data() || {}; rebuild(); }, fail);   // data saved by the first version
-onSnapshot(collection(db, "hours"), s => { months = {}; s.docs.forEach(d => months[d.id] = d.data()); rebuild(); }, fail);  // data saved by the second version
-onSnapshot(collection(db, "utc"), s => { utcDocs = {}; s.docs.forEach(d => utcDocs[d.id] = d.data()); rebuild(); }, fail);  // current format: one doc per month, slots by UTC hour
+const loaded = new Set();
+const got = k => { loaded.add(k); if (loaded.size === 5) checkPopup(); };
+onSnapshot(doc(db, "meta", "users"), s => { users = s.data() || {}; update(); got("users"); }, fail);
+onSnapshot(doc(db, "meta", "history"), s => { legacy = s.data() || {}; rebuild(); got("legacy"); }, fail);   // data saved by the first version
+onSnapshot(collection(db, "hours"), s => { months = {}; s.docs.forEach(d => months[d.id] = d.data()); rebuild(); got("hours"); }, fail);  // data saved by the second version
+onSnapshot(collection(db, "utc"), s => { utcDocs = {}; s.docs.forEach(d => utcDocs[d.id] = d.data()); rebuild(); got("utc"); }, fail);  // current format: one doc per month, slots by UTC hour
 
 function rebuild() {
   const map = {};
@@ -357,8 +446,14 @@ function periodTotals() {
   return out;
 }
 
-setInterval(() => { const p = periodStart(); if (p !== curPeriod) { curPeriod = p; update(); } }, 30000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { curPeriod = periodStart(); update(); } });
+setInterval(() => { const p = periodStart(); if (p !== curPeriod) { curPeriod = p; update(); checkPopup(); } }, 30000);
+// iPhones pause home-screen apps in the background, which can leave the live connection stuck on old data.
+// Reconnect whenever the app comes back so every phone shows the current settings and reps.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  curPeriod = periodStart(); update(); checkPopup();
+  disableNetwork(db).then(() => enableNetwork(db)).catch(() => {});
+});
 
 // ---------- main screen ----------
 const cards = $("#cards");
@@ -376,9 +471,8 @@ function build() {
           <div>
             <div class="name"><span class="dot" style="background:${color(p)}"></span>${esc(p)}</div>
             <div class="life">Lifetime: <span data-k="life">0</span></div>
-            <button class="pill" data-act="reset">Reset points</button>
           </div>
-          <div class="pts"><div class="big" data-k="pts" style="color:${color(p)}">0</div><div class="lbl">points</div></div>
+          <div class="pts"><div class="big" data-k="pts" style="color:${color(p)}">0</div><div class="lbl">points ${periodWord()}</div></div>
         </div>
         ${!exercises.length ? `<div class="empty">No exercises. Add one in Options.</div>` : exercises.map(ex => `
           <div class="ex" data-ex="${esc(ex.id)}">
@@ -407,7 +501,7 @@ function update() {
   let group = 0;
   for (const card of cards.querySelectorAll("[data-p]")) {
     const p = card.dataset.p, u = users[p] || {};
-    setNum(card.querySelector('[data-k="pts"]'), u.points || 0);
+    setNum(card.querySelector('[data-k="pts"]'), h[p] || 0);
     setNum(card.querySelector('[data-k="life"]'), u.lifetime || 0);
     for (const exEl of card.querySelectorAll("[data-ex]")) {
       const v = h[p + "|" + exEl.dataset.ex] || 0;
@@ -451,8 +545,6 @@ function arm(b, label, armedLabel, fn) {
 cards.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const p = b.closest("[data-p]").dataset.p, act = b.dataset.act;
-  if (act === "reset") return arm(b, "Reset points", "Tap again to reset",
-    () => setDoc(doc(db, "meta", "users"), { [p]: { points: 0 } }, { merge: true }).catch(fail));
   const exEl = b.closest("[data-ex]"), ex = exEl.dataset.ex, input = exEl.querySelector("input");
   if (act === "add") change(p, ex, +b.dataset.n);
   if (act === "custom" || act === "sub") {
@@ -480,7 +572,9 @@ $("#range").addEventListener("click", e => {
 
 // ---------- options ----------
 const cloneCfg = () => { const c = JSON.parse(JSON.stringify(C())); c.reset = R(); return c; };
-const saveCfg = next => setDoc(doc(db, "meta", "config"), { people: next.people, exercises: next.exercises, reset: next.reset || R(), colors: next.colors || {} }, { merge: true }).catch(fail);
+// Save ONLY the settings that changed. (Before, every save rewrote all settings from this phone's copy,
+// so a phone with an out-of-date copy could undo someone else's change, like the reset time.)
+const saveCfg = fields => setDoc(doc(db, "meta", "config"), fields, { merge: true });
 $("#openOpts").addEventListener("click", () => { renderOpts(); $("#opts").hidden = false; document.body.style.overflow = "hidden"; });
 $("#closeOpts").addEventListener("click", () => { $("#opts").hidden = true; document.body.style.overflow = ""; });
 $("#rDay").innerHTML = DAYS.map((d, i) => `<option value="${i}">${d}</option>`).join("");
@@ -490,6 +584,7 @@ $("#rHour").innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h
 
 function renderOpts() {
   const { exercises } = C(), people = orderedPeople(), r = R();
+  if (!savingSchedule) showSaved(r.changedAt ? "Shared setting " + changedText() : "Shared setting");
   $("#rMode").value = r.mode; $("#rDay").value = r.day; $("#rDom").value = r.dom; $("#rHour").value = r.hour;
   if (!ZONES.some(z => z[0] === r.tz)) $("#rTz").insertAdjacentHTML("beforeend", `<option value="${esc(r.tz)}">${esc(r.tz)}</option>`);
   $("#rTz").value = r.tz;
@@ -511,35 +606,45 @@ function renderOpts() {
       <button class="ib del" data-op="del" aria-label="Remove">✕</button>
     </div>`).join("") || `<p class="note">No exercises yet.</p>`;
 }
-["#rMode", "#rDay", "#rDom", "#rHour", "#rTz"].forEach(id => $(id).addEventListener("change", () => {
-  const next = cloneCfg();
-  next.reset = { mode: $("#rMode").value, day: +$("#rDay").value, dom: +$("#rDom").value, hour: +$("#rHour").value, tz: $("#rTz").value };
-  $("#rDayL").hidden = next.reset.mode !== "weekly"; $("#rDomL").hidden = next.reset.mode !== "monthly";
-  saveCfg(next);
+const RFIELDS = { "#rMode": "mode", "#rDay": "day", "#rDom": "dom", "#rHour": "hour", "#rTz": "tz" };
+let savingSchedule = false;
+function showSaved(msg, bad) { const el = $("#rSaved"); el.textContent = msg; el.classList.toggle("bad", !!bad); }
+Object.entries(RFIELDS).forEach(([id, field]) => $(id).addEventListener("change", () => {
+  const raw = $(id).value, val = field === "mode" || field === "tz" ? raw : +raw;
+  $("#rDayL").hidden = $("#rMode").value !== "weekly"; $("#rDomL").hidden = $("#rMode").value !== "monthly";
+  savingSchedule = true; showSaved("Saving…");
+  const t = setTimeout(() => showSaved("Still not saved. Check your connection. Other phones won't see this change yet.", true), 8000);
+  saveCfg({ reset: { [field]: val, changedAt: Date.now() } })
+    .then(() => { clearTimeout(t); savingSchedule = false; showSaved("Saved for everyone ✓ " + changedText()); })
+    .catch(e => { clearTimeout(t); savingSchedule = false; showSaved("Couldn't save: " + (e.code || "error") + ". Try again.", true); renderOpts(); });
 }));
+function changedText() {
+  const c = R().changedAt;
+  return c ? "· last changed " + new Date(c).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+}
 $("#oPeople").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const i = +b.closest("[data-i]").dataset.i, list = orderedPeople();
   if (b.dataset.op === "color") { const sw = $(`#oPeople .swatches[data-i="${i}"]`); sw.hidden = !sw.hidden; return; }
-  if (b.dataset.op === "pick") { const next = cloneCfg(); next.colors = Object.assign({}, next.colors, { [list[i]]: b.dataset.c }); saveCfg(next); return; }
+  if (b.dataset.op === "pick") { saveCfg({ colors: { [list[i]]: b.dataset.c } }).catch(fail); return; }
   if (b.dataset.op === "up" && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; saveOrder(list); }
   if (b.dataset.op === "down" && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; saveOrder(list); }
   if (b.dataset.op === "del") arm(b, "✕", "Remove?", () => {
-    const next = cloneCfg(); next.people = next.people.filter(p => p !== list[i]); saveCfg(next);
+    saveCfg({ people: C().people.filter(p => p !== list[i]) }).catch(fail);
   });
 });
 $("#oEx").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const i = +b.closest("[data-i]").dataset.i, next = cloneCfg(), arr = next.exercises;
-  if (b.dataset.op === "up" && i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; saveCfg(next); }
-  if (b.dataset.op === "down" && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; saveCfg(next); }
-  if (b.dataset.op === "del") arm(b, "✕", "Remove?", () => { arr.splice(i, 1); saveCfg(next); });
+  if (b.dataset.op === "up" && i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; saveCfg({ exercises: arr }).catch(fail); }
+  if (b.dataset.op === "down" && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; saveCfg({ exercises: arr }).catch(fail); }
+  if (b.dataset.op === "del") arm(b, "✕", "Remove?", () => { arr.splice(i, 1); saveCfg({ exercises: arr }).catch(fail); });
 });
 $("#oEx").addEventListener("change", e => {
   if (e.target.dataset.op !== "mult") return;
   const i = +e.target.closest("[data-i]").dataset.i, next = cloneCfg();
   const m = Math.max(0.5, Math.round((+e.target.value || 1) * 2) / 2);
-  next.exercises[i].mult = m; e.target.value = m; saveCfg(next);
+  next.exercises[i].mult = m; e.target.value = m; saveCfg({ exercises: next.exercises }).catch(fail);
 });
 $("#addPerson").addEventListener("submit", e => {
   e.preventDefault();
@@ -547,7 +652,7 @@ $("#addPerson").addEventListener("submit", e => {
   if (!name) return inp.focus();
   const next = cloneCfg();
   if (next.people.some(p => p.toLowerCase() === name.toLowerCase())) { inp.value = ""; return; }
-  next.people.push(name); inp.value = ""; saveCfg(next);
+  next.people.push(name); inp.value = ""; saveCfg({ people: next.people }).catch(fail);
 });
 $("#addEx").addEventListener("submit", e => {
   e.preventDefault();
@@ -557,7 +662,7 @@ $("#addEx").addEventListener("submit", e => {
   if (next.exercises.some(x => x.name.toLowerCase() === name.toLowerCase())) { inp.value = ""; return; }
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 16) + "_" + Date.now().toString(36);
   next.exercises.push({ id, name, mult: Math.max(0.5, Math.round((+mInp.value || 1) * 2) / 2) });
-  inp.value = ""; mInp.value = 1; saveCfg(next);
+  inp.value = ""; mInp.value = 1; saveCfg({ exercises: next.exercises }).catch(fail);
 });
 
 // ---------- graphs ----------
@@ -638,63 +743,104 @@ function drawBars() {
   }));
   svg.innerHTML = s;
 }
-function weeklyRanks() {
-  const people = orderedPeople();
-  if (!buckets.length || !people.length) return [];
-  const first = {}, weeks = new Map();
-  for (const b of buckets) {
-    const w = weekStart(b.t);
-    if (!weeks.has(w)) weeks.set(w, {});
-    const wk = weeks.get(w);
-    for (const p of people) { const v = b.v[p] || 0; if (v) { wk[p] = (wk[p] || 0) + v; if (!(p in first)) first[p] = b.t; } }
-  }
-  const nowW = weekStart(Date.now());
-  if (!weeks.has(nowW)) weeks.set(nowW, {});
-  const list = [...weeks.keys()].sort((a, b) => a - b).map(w => {
-    const pts = weeks.get(w), end = w + 7 * 864e5;
-    const active = people.filter(p => p in first && first[p] < end);
-    const any = active.some(p => (pts[p] || 0) > 0);
-    const rank = {};
-    if (any) active.forEach(p => { rank[p] = 1 + active.filter(q => (pts[q] || 0) > (pts[p] || 0)).length; });
-    return { w, rank, pts, current: w === nowW, any };
-  }).filter(x => x.any || x.current);
+function rankPeriods() {
+  const list = periods().filter(x => x.any || x.current);
   const limit = { week: 8, month: 8, year: 52, life: Infinity }[range];
   return list.slice(-limit);
 }
 function drawRank() {
   const svg = $("#gRank"), W = svg.clientWidth, H = svg.clientHeight, people = orderedPeople();
   if (!W) return;
-  const weeks = weeklyRanks();
-  $("#rankSub").textContent = (range === "week" || range === "month" ? "Where everyone finished each week, last 8 weeks." : `Where everyone finished each week, ${RANGE_TXT[range]}.`)
-    + " Weeks start " + (R().mode === "weekly" ? `${DAYS[R().day]} ${hourLabel(R().hour)}` : "Monday 12:00 AM") + " " + tzShort() + ". The last week is still in progress.";
-  const wins = {}; weeks.forEach(w => { if (!w.current) for (const [p, r] of Object.entries(w.rank)) if (r === 1) wins[p] = (wins[p] || 0) + 1; });
-  $("#wins").innerHTML = weeks.length ? "<span>Weeks won:</span>" + people.map(p => `<span><i class="dot" style="background:${color(p)}"></i>${esc(p)} <b>${wins[p] || 0}</b></span>`).join("") : "";
+  const weeks = rankPeriods(), noun = periodNoun();
+  $("#rankTitle").textContent = noun === "day" ? "Daily rank" : noun === "month" ? "Monthly rank" : "Weekly rank";
+  $("#rankSub").textContent = `Where everyone finished each ${noun}` + (range === "week" || range === "month" ? `, last 8 ${noun}s.` : `, ${RANGE_TXT[range]}.`) + ` The last ${noun} is still in progress.`;
+  const wins = {}; periods().forEach(w => { if (!w.current && w.any) w.winners.forEach(p => wins[p] = (wins[p] || 0) + 1); });
+  $("#wins").innerHTML = weeks.length ? `<span>${noun[0].toUpperCase() + noun.slice(1)}s won (all time):</span>` + people.map(p => `<span><i class="dot" style="background:${color(p)}"></i>${esc(p)} <b>${wins[p] || 0}</b></span>`).join("") : "";
   if (!weeks.length || !weeks.some(w => w.any)) return empty(svg, W, H);
   const N = Math.max(2, people.length);
-  const pad = { l: 62, r: 16, t: 14, b: 24 };
+  const pad = { l: 72, r: 16, t: 14, b: 24 };
   const x = i => weeks.length === 1 ? (pad.l + W - pad.r) / 2 : pad.l + (W - pad.l - pad.r) * (i / (weeks.length - 1));
   const y = r => pad.t + (H - pad.t - pad.b) * ((r - 1) / (N - 1));
   const yl = Array.from({ length: N }, (_, i) => [1 - i / (N - 1), ord(i + 1)]);
-  const labels = weeks.map((w, i) => [x(i), w.current ? "Now" : short(dayOf(w.w))]);
+  const labels = weeks.map((w, i) => [x(i), w.current ? "Now" : short(dayOf(w.start))]);
   let s = axes(W, H, pad, 1, labels, Math.ceil(weeks.length / (W < 520 ? 4 : 7)), yl);
   const step = weeks.length > 1 ? (W - pad.l - pad.r) / (weeks.length - 1) : 99;
   const rr = step >= 24 ? 9 : step >= 10 ? 4 : 2.5;
+  const off = j => (j - (people.length - 1) / 2) * 1.5;
   people.forEach((p, j) => {
     const c = color(p);
     let seg = [];
     const flush = () => { if (seg.length > 1) s += `<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" opacity=".85" points="${seg.join(" ")}"/>`; seg = []; };
-    weeks.forEach((w, i) => { const r = w.rank[p]; if (r) seg.push(x(i).toFixed(1) + "," + (y(r) + (j - (people.length - 1) / 2) * 1.5).toFixed(1)); else flush(); });
+    weeks.forEach((w, i) => { const r = w.rank[p]; if (r) seg.push(x(i).toFixed(1) + "," + (y(r) + off(j)).toFixed(1)); else flush(); });
     flush();
   });
   people.forEach((p, j) => {
     const c = color(p);
     weeks.forEach((w, i) => {
       const r = w.rank[p]; if (!r) return;
-      const cx = x(i), cy = y(r) + (j - (people.length - 1) / 2) * 1.5;
-      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr}" fill="${c}" ${w.current ? `fill-opacity=".45" stroke="${c}" stroke-width="1.5"` : ""}/>`;
+      s += `<circle cx="${x(i).toFixed(1)}" cy="${(y(r) + off(j)).toFixed(1)}" r="${rr}" fill="${c}" ${w.current ? `fill-opacity=".45" stroke="${c}" stroke-width="1.5"` : ""}/>`;
     });
   });
   svg.innerHTML = s;
+}
+// ---------- past winners + results popup ----------
+let showAll = false;
+function drawWinners() {
+  const noun = periodNoun();
+  const done = periods().filter(x => !x.current && x.any).reverse();
+  $("#winTitle").textContent = "Past winners";
+  $("#winSub").textContent = done.length ? `Every finished ${noun}, newest first. Tap one to see the full standings.` : `Winners show up here after the first ${noun} ends.`;
+  const list = showAll ? done : done.slice(0, 10);
+  $("#winList").innerHTML = list.map(per => `
+    <button class="win" data-start="${per.start}">
+      <span class="wl">${esc(periodLabel(per))}</span>
+      <span class="ww">${per.winners.map(p => `<i class="dot" style="background:${color(p)}"></i>${esc(p)}`).join(" & ")}${per.winners.length > 1 ? " (tie)" : ""}</span>
+      <span class="wp">${fmt(per.pts[per.winners[0]] || 0)}</span>
+    </button>`).join("") + (done.length > 10 && !showAll ? `<button class="more" id="winMore">Show all ${done.length}</button>` : "");
+}
+$("#winList").addEventListener("click", e => {
+  if (e.target.closest("#winMore")) { showAll = true; drawWinners(); return; }
+  const b = e.target.closest(".win"); if (!b) return;
+  const per = periods().find(x => x.start === +b.dataset.start);
+  if (per) openResults(per, false);
+});
+let popupPer = null, popupAuto = false;
+function openResults(per, auto) {
+  popupPer = per; popupAuto = auto;
+  const { exercises } = C(), noun = periodNoun();
+  const w = per.winners;
+  $("#resTitle").textContent = (auto ? `The ${noun} is over!` : `${noun[0].toUpperCase() + noun.slice(1)} results`);
+  $("#resWhen").textContent = periodLabel(per);
+  $("#resWinner").innerHTML = w.length ? `<span class="wlab">${w.length > 1 ? "Tied for 1st" : "Winner"}</span>
+    <span class="wname">${w.map(p => `<span style="color:${color(p)}">${esc(p)}</span>`).join(" & ")}</span>
+    <span class="wpts">${fmt(per.pts[w[0]] || 0)} points</span>` : "";
+  $("#resList").innerHTML = per.standings.map(p => `
+    <div class="sr">
+      <span class="rk">${ord(per.rank[p])}</span>
+      <span class="sn"><i class="dot" style="background:${color(p)}"></i>${esc(p)}
+        <small>${exercises.map(ex => `${(per.reps[p + "|" + ex.id] || 0).toLocaleString()} ${esc(ex.name.toLowerCase())}`).join(" · ")}</small></span>
+      <span class="sp">${fmt(per.pts[p] || 0)}</span>
+    </div>`).join("");
+  $("#results").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeResults() {
+  if (popupAuto && popupPer) { try { localStorage.setItem("reptracker-seen", String(popupPer.end)); } catch (e) {} }
+  popupPer = null; popupAuto = false;
+  $("#results").hidden = true;
+  if ($("#opts").hidden) document.body.style.overflow = "";
+}
+$("#resClose").addEventListener("click", closeResults);
+$("#results").addEventListener("click", e => { if (e.target.id === "results") closeResults(); });
+// Show the last finished period's results once per phone: the first time the app is opened after a reset.
+function checkPopup() {
+  if (loaded.size < 5 || !$("#results").hidden) return;
+  const last = periods().filter(x => !x.current).pop();
+  if (!last || !last.any || last.end !== curPeriod) return;
+  let seen = 0;
+  try { seen = +localStorage.getItem("reptracker-seen") || 0; } catch (e) { return; }
+  if (seen >= last.end) return;
+  openResults(last, true);
 }
 function drawEx() {
   const { exercises } = C(), people = orderedPeople(), ds = rangeDays();
@@ -708,7 +854,7 @@ function drawEx() {
         <div class="track"><div class="fill" style="width:${(Math.max(0, v) / max * 100).toFixed(1)}%;background:${color(p)}"></div></div>
         <span class="v">${v.toLocaleString()}</span></div>`).join("")).join("");
 }
-function drawGraphs() { legend(); drawLine(); drawRank(); drawBars(); drawEx(); }
+function drawGraphs() { legend(); drawLine(); drawRank(); drawWinners(); drawBars(); drawEx(); }
 const ro = new ResizeObserver(() => { if (view === "graphs") { drawLine(); drawRank(); drawBars(); } });
 ro.observe($("#gLine")); ro.observe($("#gBars")); ro.observe($("#gRank"));
 
